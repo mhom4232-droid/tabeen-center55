@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منظومة صرح التابعين | الإصدار الذهبي</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="globalLoader" class="fixed inset-0 bg-white z-[9999] flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="loader-spinner"></div>
+        <p class="mt-4 text-blue-900 font-black animate-pulse">جاري الاتصال بصرح التابعين...</p>
+    </div>
+
+    <button onclick="toggleTheme()" class="fixed bottom-24 left-6 z-[2000] w-12 h-12 bg-blue-900 text-amber-400 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all border-2 border-amber-500">
+        <i class="fas fa-moon text-xl" id="themeIcon"></i>
+    </button>
+
+    <div class="marquee-slow text-[11px] font-black tracking-widest sticky top-0 z-[1002]">
+        <div class="marquee-track" id="mainMarquee">
+            <span>🔹 صرح التابعين: غزة - النصيرات - المخيم الجديد</span>
+            <span>🔹 التسجيل متاح الآن للفوج الجديد من الحفظة</span>
+            <span>🔹 للتبرع عبر المحافظ الإلكترونية يرجى التواصل مع الإدارة</span>
+        </div>
+    </div>
+
+    <nav class="bg-white/95 backdrop-blur-lg sticky top-8 z-40 border-b border-gray-100 shadow-sm hidden md:block">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="app.router('home')">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-900 to-blue-700 rounded-lg flex items-center justify-center text-white text-lg shadow-lg">
+                    <i class="fas fa-quran"></i>
+                </div>
+                <h1 class="text-lg font-black text-blue-900">صرح التابعين</h1>
+            </div>
+            <div class="flex gap-6 font-bold text-xs text-blue-900">
+                <button onclick="app.router('home')" class="hover:text-amber-600 transition">الرئيسية</button>
+                <button onclick="app.router('studentPortal')" class="hover:text-amber-600 transition">بوابة الطالب</button>
+                <button onclick="app.router('honors')" class="hover:text-amber-600 transition">لوحة الشرف</button>
+            </div>
+            <button onclick="app.router('login')" class="btn-gold px-6 py-2 text-xs rounded-full">دخول الطاقم</button>
+        </div>
+    </nav>
+
+    <main class="pb-24 md:pb-10 min-h-screen">
+        
+        <section id="home" class="page active max-w-7xl mx-auto px-4 py-10">
+            <div class="text-center space-y-6 mt-10 animate-fade-up">
+                <div class="inline-block bg-amber-50 text-amber-600 px-4 py-1 rounded-full text-[10px] font-black border border-amber-100 mb-4">
+                    ✨ المنظومة القرآنية الأذكى في غزة
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black text-blue-900 leading-tight">جيلٌ يبني <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-700 font-amiri">أمـة</span></h1>
+                <p class="text-gray-500 max-w-lg mx-auto leading-relaxed">منصة شاملة لمتابعة حفظ القرآن الكريم، تبرعات الوقف، ولوحات الشرف. نجمع بين أصالة التحفيظ وتقنية المستقبل.</p>
+                
+                <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mt-8">
+                    <button onclick="app.router('studentPortal')" class="btn-gold py-4 rounded-2xl shadow-lg hover:shadow-amber-500/20">
+                        <i class="fas fa-user-graduate block text-xl mb-1"></i> بوابة الطالب
+                    </button>
+                    <button onclick="app.router('registration')" class="bg-white border border-gray-200 text-blue-900 py-4 rounded-2xl shadow-sm hover:bg-gray-50 font-bold">
+                        <i class="fas fa-user-plus block text-xl mb-1"></i> تسجيل جديد
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="studentPortal" class="page max-w-4xl mx-auto px-4 py-10">
+            <div id="loginView" class="max-w-md mx-auto bg-white p-8 rounded-[30px] shadow-xl border border-blue-50 text-center animate-scale-in">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 text-blue-900 text-2xl">
+                    <i class="fas fa-fingerprint"></i>
+                </div>
+                <h2 class="text-2xl font-black text-blue-900 mb-2">ملف الطالب</h2>
+                <p class="text-gray-400 text-xs mb-6">أدخل المعرف الخاص بك للاطلاع على تقدمك</p>
+                <input type="tel" id="studentID" class="input-field text-center text-xl tracking-widest mb-4" placeholder="رقم الهوية / ID">
+                <button onclick="studentSystem.fetchData()" class="btn-gold w-full py-3 rounded-xl">عرض الملف</button>
+            </div>
+
+            <div id="profileView" class="hidden animate-fade-up">
+                <div class="excellence-card p-6 text-white rounded-[25px] shadow-2xl relative overflow-hidden mb-8">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 flex justify-between items-start">
+                        <div>
+                            <span class="bg-amber-500 text-black text-[9px] px-2 py-1 rounded font-black">طالب متميز</span>
+                            <h2 id="stdName" class="text-2xl font-black mt-3">...</h2>
+                            <p id="stdRing" class="text-xs opacity-80 mt-1">...</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-black text-amber-400" id="stdParts">0</div>
+                            <div class="text-[9px] opacity-70">أجزاء منجزة</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-end">
+                        <div>
+                            <p class="text-[9px] opacity-60 mb-1">آخر تحديث</p>
+                            <p id="stdLastUpdate" class="font-bold text-sm">...</p>
+                        </div>
+                        <button onclick="studentSystem.share()" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg text-xs font-bold transition">
+                            <i class="fab fa-whatsapp"></i> مشاركة
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-[25px] shadow-sm border border-gray-100">
+                    <h3 class="font-black text-blue-900 mb-4 text-sm">خريطة الختمة (30 جزء)</h3>
+                    <div id="journeyMap" class="flex flex-wrap gap-2 justify-center"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teacherDashboard" class="page max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-black text-blue-900">لوحة الإدارة</h2>
+                <button onclick="authSystem.logout()" class="text-red-500 text-xs font-bold bg-red-50 px-3 py-1 rounded-lg">خروج</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                    <canvas id="statsChart"></canvas>
+                </div>
+                <div class="md:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="font-black text-sm text-gray-500 mb-4 uppercase">تحديث سريع</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" id="tID" class="input-field" placeholder="ID الطالب">
+                        <input type="number" id="tParts" class="input-field" placeholder="الأجزاء">
+                        <input type="text" id="tToday" class="input-field col-span-2" placeholder="تفاصيل الحفظ اليومي">
+                        <button onclick="teacherSystem.update()" class="btn-gold col-span-2 py-3 rounded-xl">حفظ التعديلات</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="registration" class="page max-w-lg mx-auto px-4 py-10">
+            <div class="bg-white p-8 rounded-[30px] shadow-lg border border-gray-100">
+                <h2 class="text-xl font-black text-blue-900 mb-6 text-center">طلب التحاق جديد</h2>
+                <div class="space-y-4">
+                    <input type="text" id="regName" class="input-field" placeholder="اسم الطالب رباعياً">
+                    <input type="tel" id="regPhone" class="input-field" placeholder="رقم واتساب ولي الأمر">
+                    <select id="regMosque" class="input-field bg-white">
+                        <option value="">اختر المسجد الأقرب</option>
+                        <option>مسجد التابعين</option>
+                        <option>مسجد معاذ بن جبل</option>
+                    </select>
+                    <button onclick="registrationSystem.submit()" class="btn-gold w-full py-4 rounded-xl shadow-lg mt-4">إرسال الطلب</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="login" class="page max-w-md mx-auto px-6 py-20">
+             <div class="bg-white p-10 rounded-[40px] shadow-2xl text-center border border-gray-100">
+                <i class="fas fa-shield-halved text-5xl text-blue-900 mb-6"></i>
+                <h2 class="text-2xl font-black text-blue-900 mb-8">بوابة الموظفين</h2>
+                <input type="password" id="sysPassword" class="input-field text-center mb-6" placeholder="رمز المرور">
+                <button onclick="authSystem.login()" class="btn-gold w-full py-4 rounded-xl">دخول</button>
+            </div>
+        </section>
+
+        <section id="honors" class="page max-w-5xl mx-auto px-4 py-10">
+             <div class="text-center mb-10">
+                <h2 class="text-3xl font-black text-blue-900">لوحة الشرف</h2>
+                <p class="text-gray-500 text-sm mt-2">شركاء النجاح والأجر</p>
+            </div>
+            <div id="honorsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                </div>
+        </section>
+
+    </main>
+
+    <div class="md:hidden fixed bottom-0 w-full bg-white border-t border-gray-100 px-6 py-3 flex justify-between items-center z-50 safe-area-pb">
+        <button onclick="app.router('home')" class="nav-item active flex flex-col items-center gap-1 text-gray-400">
+            <i class="fas fa-home text-xl"></i>
+            <span class="text-[9px] font-bold">الرئيسية</span>
+        </button>
+        <button onclick="app.router('studentPortal')" class="nav-item flex flex-col items-center gap-1 text-gray-400">
+            <i class="fas fa-user-graduate text-xl"></i>
+            <span class="text-[9px] font-bold">طالبي</span>
+        </button>
+        <div class="w-12"></div> <button onclick="app.router('honors')" class="nav-item flex flex-col items-center gap-1 text-gray-400">
+            <i class="fas fa-medal text-xl"></i>
+            <span class="text-[9px] font-bold">الشرف</span>
+        </button>
+        <button onclick="app.router('login')" class="nav-item flex flex-col items-center gap-1 text-gray-400">
+            <i class="fas fa-cog text-xl"></i>
+            <span class="text-[9px] font-bold">إدارة</span>
+        </button>
+        
+        <button onclick="app.router('registration')" class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-14 h-14 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full shadow-lg shadow-amber-500/40 flex items-center justify-center text-white text-xl border-4 border-gray-50">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
